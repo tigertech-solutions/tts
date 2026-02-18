@@ -4029,9 +4029,6 @@ blockquote {
 }
 
 
-#Work {
-  padding-bottom: 500px; /* Default padding for non-mobile devices */
-}
 
 .section-buffer.quotes {
   overflow: hidden;
@@ -5501,6 +5498,19 @@ blockquote {
   max-width: 420px;
 }
 
+
+/* Work section: responsive padding - scales with viewport on large screens only */
+@media (min-width: 992px) {
+  #Work {
+    padding-bottom: calc(11rem + 35vh);
+  }
+}
+
+@media (min-width: 1920px) {
+  #Work {
+    padding-bottom: calc(11rem + 45vh);
+  }
+}
 
 @media (max-width: 668px) {
   #Work {
