@@ -5995,6 +5995,12 @@ a.s-container {
   box-sizing: border-box;
 }
 
+/* Last row holds two cards instead of three: centre them rather than
+   right-aligning like the full rows. */
+#Work .work-row--2 {
+  justify-content: center;
+}
+
 #Work .work-card {
   display: flex;
   flex-direction: column;
@@ -6090,6 +6096,14 @@ a.s-container {
 
   #Work .work-card {
     width: 100%;
+  }
+
+  /* Two-column layout: the 11th card would sit alone on the left, so span
+     both columns and centre it at one column's width. */
+  #Work .work-row--2 > .work-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--work-gap)) / 2);
   }
 
   #Work .work-card__detail {
@@ -6513,6 +6527,7 @@ a.s-container {
   }
 
   #Work .work-grid {
+    --work-gap: 1.65rem;
     gap: 1.65rem;
     padding-top: 0.15rem;
     padding-bottom: 0.35rem;
@@ -6619,6 +6634,11 @@ a.s-container {
   }
 
   #Work .work-card {
+    width: 100%;
+  }
+
+  /* Single column: the last card is full width like the rest. */
+  #Work .work-row--2 > .work-card:last-child {
     width: 100%;
   }
 
