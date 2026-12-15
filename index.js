@@ -12831,9 +12831,6 @@ document.getElementById("email-form").addEventListener("submit", async function 
   } catch (error) {
     // Handle network errors
     errorMessage.style.display = "block";
-  } finally {
-    // Each reCAPTCHA check works only once, so clear the checkbox after every attempt
-    if (window.grecaptcha) grecaptcha.reset();
   }
 });
 
